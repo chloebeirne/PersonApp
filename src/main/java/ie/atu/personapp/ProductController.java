@@ -1,31 +1,36 @@
 package ie.atu.personapp;
 
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+@@ -18,19 +19,20 @@ public ProductController(ProductService myService) {
+    private List<Product> list = new ArrayList<>();
+    //Creating a class which is interested in requests and responses. Separation of Concern
+    @PostMapping("/create")
+    public List<Product> newProduct (@RequestBody Product product){
+        public List<Product> newProduct (@Valid @RequestBody Product product){
+            list = myService.addProduct(product);
+            return list;
+        }
+        @PutMapping("/update/{id}")
+        public List<Product> updateProduct ( @PathVariable int id, @RequestBody Product product){
+            public List<Product> updateProduct ( @Valid @PathVariable int id, @RequestBody Product product){
+                list = myService.updateProduct(id, product);
+                return list;
+            }
 
-@RestController
-@RequestMapping("/products")
-public class ProductController {
-    List<Product> productList = new ArrayList<>();
-    public String getProducts(){
-        return "products listed";
-    }
+            @DeleteMapping("/update/{id}")
+            public List<Product> deleteProduct ( @PathVariable int id, @RequestBody Product product){
+                list = myService.deleteProduct(id, product);
+                @DeleteMapping("/delete/{id}")
+                public List<Product> deleteProduct ( @Valid @PathVariable int id){
 
-    @GetMapping
-    public List<Product> getProducts(){
-        return productList;
-    }
+                    list = myService.deleteProduct(id);
+                    return list;
+                }
 
-    @PostMapping
-    public List<Product> addProduct(@Valid @RequestBody Product product){
-        productList.add(Product);
-        return productList;
+            }
+        }
     }
 }
-

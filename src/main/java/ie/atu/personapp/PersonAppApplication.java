@@ -1,14 +1,32 @@
 package ie.atu.personapp;
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.stereotype.Service;
+import java.util.ArrayList;
+import java.util.List;
 
-@SpringBootApplication
-public class PersonAppApplication {
+@Service
+public class ProductService {
+    private List<Product> myList  = new ArrayList<>();
 
-    public static void main(String[] args) {
-        SpringApplication.run(PersonAppApplication.class, args);
+    public List<Product> addProduct(Product product){
+        myList.add(product);
+        return myList;
+
     }
-
-
-}
+    public List<Product> updateProduct( int id, Product product) {
+        for (Product p : myList) {
+            if (product.getId() == id) {
+                myList.remove(p);
+            }
+        }
+        myList.add(product);
+        return myList;
+    }
+    public List<Product> deleteProduct( int id, Product product) {
+        public List<Product> deleteProduct( int id) {
+            for (Product p : myList) {
+                if (product.getId() == id) {
+                    if (p.getId() == id) {
+                        myList.remove(p);
+                    }
+                }
